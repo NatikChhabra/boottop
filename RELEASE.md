@@ -9,7 +9,7 @@
 - `gate` (ci.yml): tests with race on Linux and Windows, gofmt, vet, golangci-lint, fuzz, govulncheck, gosec, coverage floors, real IIS and RDP on a Windows runner, the built binary against a live nginx on Linux, cross-builds for every platform.
 - `site-gate` (site.yml): Playwright end to end (page loads with no console errors or failed requests, every link and anchor resolves, waitlist form with a mocked endpoint, calculator, no dashes in copy, phone overflow), visual baselines, and a perf budget under 6x CPU throttling.
 - `security-gate` (security.yml): CodeQL for Go and JS, dependency review on PRs. Secret scanning and push protection are on at repo level. Dependabot opens weekly update PRs.
-- A scheduled `watch` run every 30 minutes checks prod is up and that its own schedule fired on time. It opens an issue if not.
+- A scheduled `watch` run every 6 hours checks prod is up and serves the right pages. It opens one issue (and one failed run) per outage, and closes it when prod is healthy again.
 
 ## Rules on main
 - PR required, no direct push, no force push, all three gates required, branch up to date before merge.
